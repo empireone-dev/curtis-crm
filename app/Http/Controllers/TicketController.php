@@ -371,7 +371,8 @@ class TicketController extends Controller
     }
     public function export_ticket_files(Request $request)
     {
-
+        ini_set('memory_limit', '512M');
+        set_time_limit(300); // 5 minutes max
         $searchQuery = $request->input('search');
         $status      = $request->input('status');
         $callType    = $request->input('call_type');

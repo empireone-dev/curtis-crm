@@ -175,80 +175,28 @@ export default function UsersTableSection() {
             render: (_, record, i) => {
                 return (
                     <div color={"red"} key={i}>
-                        {record.agent_type??'Admin'}
+                        {record.agent_type ?? "Admin"}
                     </div>
                 );
             },
         },
-        // {
-        //     title: "Handled Direct Emails",
-        //     dataIndex: "agent_type",
-        //     key: "agent_type",
-        //     // ...getColumnSearchProps("agent_type"),
-        //     render: (_, record, i) => {
-        //         console.log("record", record);
-        //         return (
-        //             <Tag color={"blue"} key={i}>
-        //                 {record.agent_type ?? ""}
-        //             </Tag>
-        //         );
-        //     },
-        // },
-        // {
-        //     title: "Remaining Open Cases",
-        //     dataIndex: "agent_type",
-        //     key: "agent_type",
-        //     // ...getColumnSearchProps("agent_type"),
-        //     render: (_, record, i) => {
-        //         console.log("record", record);
-        //         return (
-        //             <Tag color={"blue"} key={i}>
-        //                 {record.agent_type ?? ""}
-        //             </Tag>
-        //         );
-        //     },
-        // },
-        // {
-        //     title: "Cases",
-        //     dataIndex: "agent_type",
-        //     key: "agent_type",
-        //     // ...getColumnSearchProps("agent_type"),
-        //     render: (_, record, i) => {
-        //         console.log("record", record);
-        //         return (
-        //             <Tooltip placement="topLeft" title="View Ticket Cases">
-        //                 <button
-        //                     className="text-blue-500 underline"
-        //                     onClick={() =>
-        //                         (window.location.href =
-        //                             "/administrator/users/" +
-        //                             record.id +
-        //                             "/cases/open_cases?page=1")
-        //                     }
-        //                 >
-        //                     Visit Cases
-        //                 </button>
-        //             </Tooltip>
-        //         );
-        //     },
-        // },
         {
             title: "Status",
             dataIndex: "status",
             key: "status",
             ...getColumnSearchProps("status"),
             render: (_, record, i) => {
-                const color = "green";
+                // Check if role_id is not 0 (active) or 0 (inactive)
+                const isActive = Number(record?.role_id || 0) !== 0;
+                const color = isActive ? "green" : "red";
+
                 return (
-                    <>
-                        <Tag color={color} key={i}>
-                            ACTIVE
-                        </Tag>
-                    </>
+                    <Tag color={color} key={i}>
+                        {isActive ? "ACTIVE" : "INACTIVE"}
+                    </Tag>
                 );
             },
         },
-
         {
             title: "Created At",
             dataIndex: "status",
@@ -262,14 +210,17 @@ export default function UsersTableSection() {
             dataIndex: "action",
             render: (_, record) => {
                 return (
-                  <div className="flex gap-3">
-                    <Tooltip placement="topLeft" title="View Ticket Details">
-                        <Link href={"/administrator/users/" + record.id}>
-                            <EyeOutlined className="text-lg text-blue-500" />
-                        </Link>
-                    </Tooltip>
-                    <UserEditSection data={record}/>
-                  </div>
+                    <div className="flex gap-3">
+                        <Tooltip
+                            placement="topLeft"
+                            title="View Ticket Details"
+                        >
+                            <Link href={"/administrator/users/" + record.id}>
+                                <EyeOutlined className="text-lg text-blue-500" />
+                            </Link>
+                        </Tooltip>
+                        <UserEditSection data={record} />
+                    </div>
                 );
             },
         },
@@ -286,7 +237,7 @@ export default function UsersTableSection() {
                 </div>
 
                 <div className="flex items-center mt-4 gap-x-3">
-                   <UsersCreateSection />
+                    <UsersCreateSection />
                 </div>
             </div>
             <div className="mt-6 md:flex md:items-center md:justify-between my-3">

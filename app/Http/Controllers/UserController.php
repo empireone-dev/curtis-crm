@@ -73,7 +73,7 @@ class UserController extends Controller
         // 3. Fetch Users and Eager Load all necessary data at once
         $users = User::where(function ($q) use ($role_id) {
             $q->where('role_id', $role_id)
-                ->orWhereIn('role_id', [1, 5])
+                ->orWhereIn('role_id', [1, 5, 0])
                 ->orderBy('agent_type', 'desc');
         })
             ->with(['role'])
@@ -133,7 +133,7 @@ class UserController extends Controller
                     return $ticket->created_from === 'WEB FORM'
                         && $ticket->created_at->eq($ticket->updated_at);
                 })->count();
-                
+
                 // --- DIRECT EMAILS ---
                 $user->upcoming_dues_direct_emails = $user->directEmails->filter(function ($email) use ($sub24Hours) {
                     return \Carbon\Carbon::parse($email->email_date)->gt($sub24Hours);
@@ -218,9 +218,35 @@ class UserController extends Controller
 
     public function update(Request $request, $id)
     {
-        $user = User::find($id);
-        $user->update($request->all());
-        $users = User::where('role_id', '=', 5)->with('role')->get();
+        $user = User::findOrFail($id);
+
+        // Convert the incoming is_active value to a clean boolean
+        $isActive = $request->boolean('is_active');
+
+        // Map active status & agent_type to the correct role_id:
+        // - Inactive = 0
+        // - Active + Admin (null agent_type) = 1
+        // - Active + Agent/Staff = 5 (or requested role_id)
+        if (!$isActive) {
+            $roleId = 0;
+        } else {
+            $roleId = is_null($request->agent_type)
+                ? 1
+                : ($request->role_id && $request->role_id != 0 ? $request->role_id : 5);
+        }
+
+        // Update only the allowed fields securely
+        $user->update([
+            'agent_type' => $request->agent_type,
+            'emp_id'     => $request->emp_id,
+            'email'      => $request->email,
+            'name'       => $request->name,
+            'role_id'    => $roleId,
+        ]);
+
+        // Fetch updated list of active users (adjust query if you want to include admins too)
+        $users = User::whereIn('role_id', [1, 5, 0])->with('role')->get();
+
         return response()->json([
             'data' => $users
         ], 200);

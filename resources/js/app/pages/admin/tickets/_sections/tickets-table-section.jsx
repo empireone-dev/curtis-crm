@@ -132,6 +132,11 @@ export default function TicketTableSection({ loading }) {
                 </Tag>
             ),
         },
+         {
+            title:"Processed Date",
+            key: "created_at",
+            render: (_, record) => <div>{moment(record?.replacement?.created_at).format('l')}</div>,
+        },
         {
             title: date_status || "Created At",
             key: "created_at",

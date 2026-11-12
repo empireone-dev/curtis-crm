@@ -49,6 +49,8 @@ class AuthenticatedSessionController extends Controller
             return redirect()->intended(RouteServiceProvider::AGENT);
         } else if (Auth::user()->role_id == 6) {
             return redirect()->intended(RouteServiceProvider::CURTIS);
+        }else if (Auth::user()->role_id == 0) {
+            return redirect('/logout');
         }
     }
 
