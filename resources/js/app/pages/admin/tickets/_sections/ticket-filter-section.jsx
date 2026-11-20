@@ -14,6 +14,7 @@ const CALL_TYPE_OPTIONS = [
     { label: "Parts", value: "Parts" },
     { label: "TS-Tech Support", value: "TS-Tech Support" },
     { label: "General Inquiry", value: "General Inquiry" },
+    { label: "Safety Issue", value: "Safety Issue" },
     { label: "Others", value: "Others" },
 ];
 
