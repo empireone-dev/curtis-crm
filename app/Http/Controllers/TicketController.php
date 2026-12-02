@@ -1432,8 +1432,10 @@ class TicketController extends Controller
 
             $result = Ticket::where('user_id', $userId)
                 ->where('created_from', 'WEB FORM')
-                ->whereColumn('created_at', 'updated_at')
+                // ->whereColumn('created_at', 'updated_at')
+                ->where('cases_status', 'handled')
                 ->where('is_reply', 'true')
+                ->whereNull('email_date')
                 ->with(['direct_emails'])
                 ->orderBy('created_at', 'asc')
                 // ->orderBy('email_date', 'asc') old
