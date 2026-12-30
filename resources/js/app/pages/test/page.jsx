@@ -4,7 +4,7 @@ import axios from 'axios'
 export default function Page() {
 
     async function submit() {
-        const token = "ZXZtnyAKALO4FHsBwbflth7aYyb7IC9RLHbdXY8tebAqgykx09IeWp3R5fHy"; // Replace with your token (or fetch from localStorage/env)
+        const token = localStorage.getItem('api_token');
 
         try {
             const response = await axios.post(

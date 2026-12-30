@@ -17,10 +17,10 @@ class FedExController extends Controller
         if ($ticket->country == 'US') {
             $rateRequest = new ComplexType\RateRequest();
             //authentication & client details
-            $rateRequest->WebAuthenticationDetail->UserCredential->Key = '8ddtmtAnlIN9v54W';
-            $rateRequest->WebAuthenticationDetail->UserCredential->Password = 'aJ0VbE6xrJQUL3lvoKq7Ltlc8';
-            $rateRequest->ClientDetail->AccountNumber = '967380539';
-            $rateRequest->ClientDetail->MeterNumber = '251845103';
+            $rateRequest->WebAuthenticationDetail->UserCredential->Key = config('services.fedex.us.key');
+            $rateRequest->WebAuthenticationDetail->UserCredential->Password = config('services.fedex.us.password');
+            $rateRequest->ClientDetail->AccountNumber = config('services.fedex.us.account_number');
+            $rateRequest->ClientDetail->MeterNumber = config('services.fedex.us.meter_number');
 
             // $rateRequest->TransactionDetail->CustomerTransactionId = 'Testing Rate Service Request';uniqid();
             $rateRequest->TransactionDetail->CustomerTransactionId = uniqid();
@@ -93,10 +93,10 @@ class FedExController extends Controller
         } else if ($ticket->country == 'CA') {
             $rateRequest = new ComplexType\RateRequest();
             //authentication & client details
-            $rateRequest->WebAuthenticationDetail->UserCredential->Key = 'oJOQstq8ugX59bRn';
-            $rateRequest->WebAuthenticationDetail->UserCredential->Password = 'bGLyheeSPF36JACGe3VtdA593';
-            $rateRequest->ClientDetail->AccountNumber = '340619137';
-            $rateRequest->ClientDetail->MeterNumber = '251909481';
+            $rateRequest->WebAuthenticationDetail->UserCredential->Key = config('services.fedex.ca.key');
+            $rateRequest->WebAuthenticationDetail->UserCredential->Password = config('services.fedex.ca.password');
+            $rateRequest->ClientDetail->AccountNumber = config('services.fedex.ca.account_number');
+            $rateRequest->ClientDetail->MeterNumber = config('services.fedex.ca.meter_number');
 
             // $rateRequest->TransactionDetail->CustomerTransactionId = 'Testing Rate Service Request';uniqid();
             $rateRequest->TransactionDetail->CustomerTransactionId = uniqid();

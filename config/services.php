@@ -42,4 +42,19 @@ return [
         'password' => env('IMAP_PASSWORD'),
     ],
 
+    'fedex' => [
+        'us' => [
+            'key' => env('FEDEX_US_KEY'),
+            'password' => env('FEDEX_US_PASSWORD'),
+            'account_number' => env('FEDEX_US_ACCOUNT_NUMBER'),
+            'meter_number' => env('FEDEX_US_METER_NUMBER'),
+        ],
+        'ca' => [
+            'key' => env('FEDEX_CA_KEY'),
+            'password' => env('FEDEX_CA_PASSWORD'),
+            'account_number' => env('FEDEX_CA_ACCOUNT_NUMBER'),
+            'meter_number' => env('FEDEX_CA_METER_NUMBER'),
+        ],
+    ],
+
 ];

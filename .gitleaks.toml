@@ -1,0 +1,11 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Third-party and generated files (false positives)"
+paths = [
+  '''^vendor/''',
+  '''^node_modules/''',
+  '''^public/build/''',
+  '''gitleaks-report.*\.json$''',
+]
